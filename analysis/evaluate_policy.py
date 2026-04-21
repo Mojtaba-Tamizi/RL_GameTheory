@@ -46,10 +46,6 @@ from training.trainer import Trainer
 #     return np.array(all_probs1), np.array(all_probs2)
 
 
-# import numpy as np
-# import torch
-# from training.trainer import Trainer
-
 def evaluate(trainer, episodes=100):
     all_actions1 = []
     all_actions2 = []

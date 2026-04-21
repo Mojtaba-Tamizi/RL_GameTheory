@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from analysis.evaluate_policy import evaluate
 from training.trainer import Trainer
 
-trainer = Trainer(T=15, sigma=0.0)
+trainer = Trainer(T=15, sigma=0.0, B=2.0)
 trainer.train(episodes=20000) # Match the new training length
 
 actions1, actions2 = evaluate(trainer, episodes=200)

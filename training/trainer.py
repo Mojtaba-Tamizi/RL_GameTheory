@@ -7,8 +7,8 @@ from envs.trust_game import TrustGameEnv
 from training.buffer import RolloutBuffer
 
 class Trainer:
-    def __init__(self, T=15, sigma=0.0):
-        self.env = TrustGameEnv(T=T, sigma=sigma)
+    def __init__(self, T=15, sigma=0.0, B=2.0):
+        self.env = TrustGameEnv(T=T, sigma=sigma, B=B)
         self.model1 = PPO_LSTM(input_dim=2)
         self.model2 = PPO_LSTM(input_dim=2)
         
