@@ -3,20 +3,22 @@ import matplotlib.pyplot as plt
 from analysis.evaluate_policy import evaluate
 from training.trainer import Trainer
 
-trainer = Trainer(T=50, sigma=0.0)
-trainer.train(episodes=2000)
+trainer = Trainer(T=15, sigma=0.0)
+trainer.train(episodes=20000) # Match the new training length
 
-actions = evaluate(trainer, episodes=200)
+actions1, actions2 = evaluate(trainer, episodes=200)
 
-# 0 = cooperate → convert
-coop = 1 - actions
+bank_loan_rate = 1 - actions1.mean(axis=0)
+customer_repay_rate = 1 - actions2.mean(axis=0)
 
-mean_coop = coop.mean(axis=0)
-print("Actions shape:", actions.shape)
-print("Sample actions:", actions[:2])
-plt.plot(mean_coop)
-plt.xlabel("Time")
+plt.plot(bank_loan_rate, label="Bank: Loan Rate", linewidth=2, color='blue')
+plt.plot(customer_repay_rate, label="Customer: Repay Rate", linewidth=2, color='green')
+
+plt.xlabel("Time Step")
 plt.ylabel("Cooperation Rate")
-plt.title("Sanity Check (σ = 0)")
-plt.ylim(0,1)
+plt.title("Phase 3 Sanity Check - Bank/Loan Game (σ = 0)")
+plt.ylim(-0.05, 1.05)
+plt.axhline(y=0, color='grey', linestyle='--', alpha=0.5)
+plt.legend()
+plt.grid(True, alpha=0.3)
 plt.show()
